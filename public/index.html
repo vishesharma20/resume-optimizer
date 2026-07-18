@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Optimizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <div class="decor decor-left" aria-hidden="true">
+    <svg class="doodle d1" viewBox="0 0 60 44" width="42"><circle cx="14" cy="30" r="10" fill="none" stroke="#6f97c7" stroke-width="2"/><circle cx="46" cy="30" r="10" fill="none" stroke="#6f97c7" stroke-width="2"/><path d="M14 30 L26 12 L38 12 M14 30 L30 30 L46 30 M26 12 L30 30" stroke="#6f97c7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 12 L30 12" stroke="#6f97c7" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="doodle d2" viewBox="0 0 44 40" width="34"><rect x="4" y="12" width="36" height="24" rx="4" fill="none" stroke="#6f97c7" stroke-width="2"/><rect x="14" y="6" width="10" height="8" rx="2" fill="none" stroke="#6f97c7" stroke-width="2"/><circle cx="22" cy="24" r="8" fill="none" stroke="#6f97c7" stroke-width="2"/><circle cx="22" cy="24" r="3" fill="#6f97c7"/></svg>
+    <svg class="doodle d3" viewBox="0 0 44 40" width="28"><path d="M22 36 C4 24 4 8 14 6 C20 5 22 12 22 16 C22 12 24 5 30 6 C40 8 40 24 22 36 Z" fill="none" stroke="#9fc0e8" stroke-width="2"/></svg>
+    <svg class="doodle d4" viewBox="0 0 60 34" width="40"><ellipse cx="18" cy="17" rx="15" ry="9" fill="#dbeaf7" stroke="#6f97c7" stroke-width="2"/><ellipse cx="42" cy="17" rx="15" ry="9" fill="#dbeaf7" stroke="#6f97c7" stroke-width="2"/><path d="M6 17 C16 20 44 20 54 17" stroke="#6f97c7" stroke-width="1.5" fill="none"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="mascot" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="60" height="60">
+        <path d="M28 34 C18 24 16 8 26 6 C34 5 36 20 34 30" fill="#eaf3fb" stroke="#6f97c7" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M72 34 C82 24 84 8 74 6 C66 5 64 20 66 30" fill="#eaf3fb" stroke="#6f97c7" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="50" cy="58" r="34" fill="#f5f9fd" stroke="#6f97c7" stroke-width="3"/>
+        <circle cx="40" cy="54" r="4" fill="#3a4a5c"/>
+        <circle cx="60" cy="54" r="4" fill="#3a4a5c"/>
+        <circle cx="36" cy="66" r="6" fill="#f3c9c9"/>
+        <circle cx="64" cy="66" r="6" fill="#f3c9c9"/>
+        <path d="M43 68 Q50 74 57 68" stroke="#3a4a5c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p class="eyebrow">Resume · JD match</p>
+  <h1>Resume optimizer</h1>
+  <p class="sub">Upload your resume and paste a job description. Claude scores your ATS match, flags missing skills, and rewrites weak lines.</p>
+
+  <div class="grid">
+    <div class="field">
+      <label>Your resume</label>
+      <textarea id="resume" placeholder="Paste your resume text, or upload a file below..."></textarea>
+      <div class="filerow">
+        <input type="file" id="resumeFile" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp">
+        <span class="filehint" id="fileStatus">Supports .pdf, .docx, .txt, or a screenshot (.png/.jpg)</span>
+      </div>
+    </div>
+    <div class="field">
+      <label>Job description</label>
+      <textarea id="jd" placeholder="Paste the full job description here..."></textarea>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="runBtn">Analyze match</button>
+  </div>
+  <p class="hint">Runs locally against your own API key. Nothing is stored.</p>
+  <div class="error" id="errBox"></div>
+
+  <div class="loading" id="loading"><div class="spinner"></div><span id="loadingText">Comparing resume against the job description...</span></div>
+
+  <div id="results">
+    <div class="score-row">
+      <div class="dial">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/>
+          <circle id="scoreArc" cx="60" cy="60" r="52" fill="none" stroke="var(--teal)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+        </svg>
+        <div class="dial-num"><span class="n" id="scoreNum">–</span><span class="l">ATS score</span></div>
+      </div>
+      <div class="score-desc">
+        <h2 id="scoreHeadline">–</h2>
+        <p id="scoreSummary">–</p>
+      </div>
+    </div>
+
+    <section class="block priority" id="priorityBlock">
+      <h3>Top priority fix</h3>
+      <p id="priorityText"></p>
+    </section>
+
+    <section class="block">
+      <h3>Missing skills &amp; keywords</h3>
+      <div class="chips-row">
+        <p class="chips-hint">Click any skill you genuinely have — confirmed ones get woven into your optimized resume.</p>
+        <button class="select-all" id="selectAllBtn" type="button">Select all</button>
+      </div>
+      <div class="chips" id="missingChips"></div>
+    </section>
+
+    <section class="block">
+      <h3>Matched skills</h3>
+      <div class="chips" id="matchedChips"></div>
+    </section>
+
+    <section class="block">
+      <h3>Certifications that could help</h3>
+      <p class="chips-hint">Real certifications worth pursuing for this role. Only click one if you've actually earned it.</p>
+      <div class="chips" id="certChips"></div>
+    </section>
+
+    <section class="block">
+      <h3>Project ideas that could help</h3>
+      <p class="chips-hint">Small, doable projects that would prove the skills this JD wants. Click one only if you've actually built it.</p>
+      <div class="chips" id="projectChips"></div>
+    </section>
+
+    <section class="block">
+      <h3>Suggested rewrites</h3>
+      <div id="suggestions"></div>
+    </section>
+
+    <section class="block download-block">
+      <h3>Optimized resume</h3>
+      <p class="download-desc">Full resume, same section order as your original, rewritten line by line for this job description — plus anything you confirmed above.</p>
+      <button class="primary" id="downloadBtn">Download optimized resume (.docx)</button>
+      <div class="error" id="downloadErr"></div>
+    </section>
+  </div>
+  </div>
+  <div class="decor decor-right" aria-hidden="true">
+    <svg class="doodle d1" viewBox="0 0 60 70" width="28"><path d="M30 70 C30 50 30 40 30 30" stroke="#9fc0e8" stroke-width="2" fill="none"/><g stroke="#6f97c7" stroke-width="2" fill="none"><circle cx="30" cy="14" r="7"/><circle cx="22" cy="10" r="5"/><circle cx="38" cy="10" r="5"/><circle cx="30" cy="6" r="5"/></g><circle cx="30" cy="10" r="3" fill="#c9def4"/></svg>
+    <svg class="doodle d2" viewBox="0 0 50 40" width="34"><path d="M4 6 L24 10 L44 6 L44 34 L24 30 L4 34 Z" fill="none" stroke="#6f97c7" stroke-width="2" stroke-linejoin="round"/><path d="M24 10 L24 30" stroke="#6f97c7" stroke-width="2"/><path d="M32 16 L28 20 L32 24" stroke="#9fc0e8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="doodle d3" viewBox="0 0 44 50" width="30"><path d="M10 14 C10 6 34 6 34 14 L34 44 C34 47 10 47 10 44 Z" fill="none" stroke="#6f97c7" stroke-width="2"/><path d="M16 14 L16 6 C16 3 28 3 28 6 L28 14" stroke="#6f97c7" stroke-width="2" fill="none"/><rect x="14" y="20" width="16" height="10" rx="2" fill="none" stroke="#6f97c7" stroke-width="1.6"/></svg>
+    <svg class="doodle d4" viewBox="0 0 50 50" width="34"><rect x="6" y="6" width="38" height="38" rx="3" fill="none" stroke="#6f97c7" stroke-width="2"/><path d="M25 6 L25 44 M6 25 L44 25" stroke="#6f97c7" stroke-width="1.6"/><path d="M4 4 Q14 14 4 24" stroke="#9fc0e8" stroke-width="1.6" fill="none"/></svg>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
